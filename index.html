@@ -658,7 +658,7 @@
         </div>
         <div class="field">
           <label for="geminiKeyInput">API Key Google AI Studio</label>
-          <input type="password" id="geminiKeyInput" placeholder="Inserisci API Key Gemini (es. AIza... o AQ...)" />
+          <input type="password" id="geminiKeyInput" placeholder="Inserisci API Key Gemini" />
         </div>
         <div class="field">
           <label for="geminiModelSelect">Modello Gemini attuale</label>
@@ -1023,7 +1023,7 @@
       const key = document.getElementById('geminiKeyInput').value.trim();
       const model = document.getElementById('geminiModelSelect').value;
       if (!key) {
-        setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini (inizia con AIza...).');
+        setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini ');
         return;
       }
 
