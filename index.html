@@ -25,7 +25,6 @@
       --radius-pill: 999px;
       --transition: 0.22s cubic-bezier(0.2, 0, 0, 1);
 
-      /* Default Light Surface */
       --bg: #FAF7F5;
       --surface: #FFFFFF;
       --surface-variant: #F2ECE9;
@@ -34,7 +33,6 @@
       --text: #1E1A18;
       --text-muted: #6A605C;
 
-      /* Dynamic Accent (Profile-driven) */
       --primary: #9C4146;
       --on-primary: #FFFFFF;
       --primary-container: #FFDAD9;
@@ -43,7 +41,6 @@
       --on-secondary-container: #2C1518;
     }
 
-    /* Profile Accents */
     body[data-profile="emily"] {
       --primary: #8F4E00;
       --on-primary: #FFFFFF;
@@ -53,34 +50,6 @@
       --on-secondary-container: #281808;
     }
 
-    /* Skin: Dark Standard */
-    body[data-theme="dark"] {
-      --bg: #151211;
-      --surface: #1F1B1A;
-      --surface-variant: #2D2725;
-      --surface-container: #25201E;
-      --outline: #453D3A;
-      --text: #F2ECE9;
-      --text-muted: #B6AAA5;
-    }
-    body[data-theme="dark"][data-profile="giulia"] {
-      --primary: #FFB3B4;
-      --on-primary: #5F121B;
-      --primary-container: #7E2930;
-      --on-primary-container: #FFDAD9;
-      --secondary-container: #5B3F42;
-      --on-secondary-container: #FFDAD9;
-    }
-    body[data-theme="dark"][data-profile="emily"] {
-      --primary: #FFB77C;
-      --on-primary: #4D2700;
-      --primary-container: #6D3A00;
-      --on-primary-container: #FFDCC1;
-      --secondary-container: #554230;
-      --on-secondary-container: #F5DEC9;
-    }
-
-    /* Skin: Nero OLED Pure Black */
     body[data-theme="oled"] {
       --bg: #000000;
       --surface: #0A0A0A;
@@ -107,7 +76,32 @@
       --on-secondary-container: #F5DEC9;
     }
 
-    /* Skin: Salvia Botanica */
+    body[data-theme="dark"] {
+      --bg: #151211;
+      --surface: #1F1B1A;
+      --surface-variant: #2D2725;
+      --surface-container: #25201E;
+      --outline: #453D3A;
+      --text: #F2ECE9;
+      --text-muted: #B6AAA5;
+    }
+    body[data-theme="dark"][data-profile="giulia"] {
+      --primary: #FFB3B4;
+      --on-primary: #5F121B;
+      --primary-container: #7E2930;
+      --on-primary-container: #FFDAD9;
+      --secondary-container: #5B3F42;
+      --on-secondary-container: #FFDAD9;
+    }
+    body[data-theme="dark"][data-profile="emily"] {
+      --primary: #FFB77C;
+      --on-primary: #4D2700;
+      --primary-container: #6D3A00;
+      --on-primary-container: #FFDCC1;
+      --secondary-container: #554230;
+      --on-secondary-container: #F5DEC9;
+    }
+
     body[data-theme="sage"] {
       --bg: #F3F6F1;
       --surface: #FFFFFF;
@@ -134,7 +128,6 @@
       --on-secondary-container: #1B1C08;
     }
 
-    /* Skin: Blu Notte */
     body[data-theme="midnight"] {
       --bg: #0D121C;
       --surface: #151C2B;
@@ -161,12 +154,7 @@
       --on-secondary-container: #BCEBF3;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: var(--font-sans);
@@ -178,552 +166,161 @@
       transition: background-color var(--transition), color var(--transition);
     }
 
-    .material-symbols-rounded {
-      font-size: 22px;
-      vertical-align: middle;
-      user-select: none;
-    }
+    .material-symbols-rounded { font-size: 22px; vertical-align: middle; user-select: none; }
 
-    /* Top App Bar */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      position: sticky; top: 0; z-index: 30;
       background: var(--bg);
       padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
       border-bottom: 1px solid var(--outline);
       backdrop-filter: blur(12px);
     }
 
-    .header-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .header-inner { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: var(--primary);
-      color: var(--on-primary);
-      display: grid;
-      place-items: center;
-      transition: background var(--transition);
+      width: 40px; height: 40px; border-radius: 13px;
+      background: var(--primary); color: var(--on-primary);
+      display: grid; place-items: center;
     }
-
-    .brand h1 {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .brand p {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
+    .brand h1 { font-size: 1.18rem; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.74rem; color: var(--text-muted); font-weight: 500; }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--outline);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: all var(--transition);
+      width: 42px; height: 42px; border-radius: var(--radius-pill);
+      border: 1px solid var(--outline); background: var(--surface); color: var(--text);
+      display: grid; place-items: center; cursor: pointer;
     }
 
-    .icon-btn:active {
-      transform: scale(0.94);
-    }
-
-    /* Profile Segmented Switcher */
     .profile-switcher {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--surface-variant);
-      padding: 4px;
-      border-radius: var(--radius-pill);
-      gap: 4px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--surface-variant); padding: 4px; border-radius: var(--radius-pill); gap: 4px;
     }
 
     .profile-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 10px 14px;
-      border-radius: var(--radius-pill);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: all var(--transition);
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 10px 14px; border-radius: var(--radius-pill);
+      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
     }
 
-    .profile-btn.active {
-      background: var(--primary);
-      color: var(--on-primary);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
-    }
+    .profile-btn.active { background: var(--primary); color: var(--on-primary); }
 
-    /* Main Container */
-    main {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    main { max-width: 760px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.active { display: flex; }
 
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .tab-panel.active {
-      display: flex;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Cards */
     .card {
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-xl);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius-xl); padding: 18px; display: flex; flex-direction: column; gap: 14px;
     }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .card-title .material-symbols-rounded {
-      color: var(--primary);
-    }
-
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .card-title { display: flex; align-items: center; gap: 8px; font-size: 1rem; font-weight: 700; }
+    .card-title .material-symbols-rounded { color: var(--primary); }
     .pill-badge {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-size: 0.75rem; font-weight: 700; padding: 4px 11px; border-radius: var(--radius-pill);
     }
 
-    /* Form Controls */
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .field label {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
     input, select, textarea {
-      width: 100%;
-      background: var(--surface-container);
-      border: 1px solid var(--outline);
-      color: var(--text);
-      border-radius: var(--radius-md);
-      padding: 11px 14px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color var(--transition);
+      width: 100%; background: var(--surface-container); border: 1px solid var(--outline);
+      color: var(--text); border-radius: var(--radius-md); padding: 11px 14px;
+      font-family: inherit; font-size: 0.92rem; outline: none;
     }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    textarea { resize: vertical; min-height: 76px; }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary);
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
 
-    textarea {
-      resize: vertical;
-      min-height: 76px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .row-2 { grid-template-columns: 1fr; }
-    }
-
-    /* Buttons */
     .btn {
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 12px 18px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: all var(--transition);
+      border: none; border-radius: var(--radius-pill); padding: 12px 18px;
+      font-family: inherit; font-size: 0.9rem; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
     }
+    .btn-primary { background: var(--primary); color: var(--on-primary); }
+    .btn-tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
+    .btn-outline { background: transparent; border: 1px solid var(--outline); color: var(--text); }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; }
 
-    .btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .btn-tonal {
-      background: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--outline);
-      color: var(--text);
-    }
-
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.8rem;
-    }
-
-    /* Chips & List Items */
-    .chip-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .chip {
-      background: var(--surface-container);
-      border: 1px solid var(--outline);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: var(--radius-pill);
-      font-size: 0.83rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .chip button {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-size: 16px;
-    }
-
-    .item-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .item-list { display: flex; flex-direction: column; gap: 10px; }
     .item-row {
-      background: var(--surface-container);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-lg);
-      padding: 12px 14px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--surface-container); border: 1px solid var(--outline);
+      border-radius: var(--radius-lg); padding: 12px 14px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
     }
-
-    .item-main {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .item-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-    }
-
-    .item-sub {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
+    .item-main { display: flex; flex-direction: column; gap: 3px; }
+    .item-title { font-weight: 700; font-size: 0.94rem; }
+    .item-sub { font-size: 0.8rem; color: var(--text-muted); }
+    .item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .mini-icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--outline);
-      background: var(--surface);
-      color: var(--text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
+      width: 34px; height: 34px; border-radius: var(--radius-pill);
+      border: 1px solid var(--outline); background: var(--surface); color: var(--text);
+      display: grid; place-items: center; cursor: pointer;
     }
+    .mini-icon-btn .material-symbols-rounded { font-size: 18px; }
 
-    .mini-icon-btn .material-symbols-rounded {
-      font-size: 18px;
-    }
-
-    /* AI Result Cards */
     .ai-card {
-      background: var(--surface-container);
-      border: 1px solid var(--primary);
-      border-radius: var(--radius-lg);
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      background: var(--surface-container); border: 1px solid var(--primary);
+      border-radius: var(--radius-lg); padding: 15px; display: flex; flex-direction: column; gap: 8px;
     }
-
-    .ai-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
+    .ai-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .ai-price {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 4px 10px;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
+      background: var(--primary-container); color: var(--on-primary-container);
+      font-weight: 800; font-size: 0.82rem; padding: 4px 10px; border-radius: var(--radius-pill); white-space: nowrap;
     }
+    .ai-reason { font-size: 0.85rem; color: var(--text-muted); }
 
-    .ai-reason {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    /* Bottom Navigation */
     nav.bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-top: 1px solid var(--outline);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: var(--surface); border-top: 1px solid var(--outline);
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
     }
-
-    .nav-inner {
-      max-width: 760px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
+    .nav-inner { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: var(--radius-lg);
-      font-family: inherit;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px; border-radius: var(--radius-lg); font-family: inherit; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
+    .nav-item .nav-pill { padding: 4px 16px; border-radius: var(--radius-pill); }
+    .nav-item.active { color: var(--text); }
+    .nav-item.active .nav-pill { background: var(--primary-container); color: var(--on-primary-container); }
 
-    .nav-item .nav-pill {
-      padding: 4px 16px;
-      border-radius: var(--radius-pill);
-      transition: background var(--transition);
-    }
-
-    .nav-item.active {
-      color: var(--text);
-    }
-
-    .nav-item.active .nav-pill {
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    /* Settings Modal / Bottom Sheet */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      z-index: 50;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 50;
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
     }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
+    .modal-backdrop.open { display: flex; }
     .modal-sheet {
-      width: 100%;
-      max-width: 640px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--outline);
-      border-radius: var(--radius-xl);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      animation: slideUp 0.22s ease;
+      width: 100%; max-width: 640px; max-height: 90dvh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--outline);
+      border-radius: var(--radius-xl); padding: 20px; display: flex; flex-direction: column; gap: 16px;
     }
 
-    @keyframes slideUp {
-      from { transform: translateY(24px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .skin-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
+    .skin-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .skin-option {
-      border: 2px solid var(--outline);
-      background: var(--surface-container);
-      color: var(--text);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-      text-align: left;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.86rem;
+      border: 2px solid var(--outline); background: var(--surface-container); color: var(--text);
+      border-radius: var(--radius-lg); padding: 12px; display: flex; align-items: center; gap: 10px;
+      cursor: pointer; text-align: left; font-family: inherit; font-weight: 700; font-size: 0.86rem;
     }
-
-    .skin-option.active {
-      border-color: var(--primary);
-      background: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .skin-swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 1px solid rgba(128,128,128,0.4);
-      flex-shrink: 0;
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2E7D32;
-      margin-right: 6px;
-    }
+    .skin-option.active { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
+    .skin-swatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.4); flex-shrink: 0; }
 
     .toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text);
-      color: var(--bg);
-      padding: 10px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.84rem;
-      font-weight: 700;
-      z-index: 60;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: var(--text); color: var(--bg); padding: 10px 18px;
+      border-radius: var(--radius-pill); font-size: 0.84rem; font-weight: 700;
+      z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
-
-    .toast.show {
-      opacity: 1;
-    }
-
+    .toast.show { opacity: 1; }
     .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2.5px solid currentColor;
-      border-bottom-color: transparent;
-      border-radius: 50%;
-      display: inline-block;
-      animation: spin 0.7s linear infinite;
+      width: 18px; height: 18px; border: 2.5px solid currentColor;
+      border-bottom-color: transparent; border-radius: 50%; display: inline-block; animation: spin 0.7s linear infinite;
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
   </style>
 </head>
 <body data-profile="giulia" data-theme="oled">
@@ -761,7 +358,7 @@
   </header>
 
   <main>
-    <!-- TAB 1: AGENTE IA -->
+    <!-- TAB 1: CONSIGLI IA + IMMINENTI -->
     <section class="tab-panel active" id="tab-ai">
       <div class="card">
         <div class="card-header">
@@ -779,8 +376,8 @@
           <div class="field">
             <label for="aiOccasion">Occasione</label>
             <select id="aiOccasion">
-              <option value="Compleanno">Compleanno</option>
               <option value="Natale">Natale</option>
+              <option value="Compleanno">Compleanno</option>
               <option value="Festa della Mamma">Festa della Mamma</option>
               <option value="Anniversario">Anniversario</option>
               <option value="Pensiero a sorpresa">Pensiero a sorpresa</option>
@@ -797,8 +394,8 @@
             <label for="aiTiming">Quando serve il regalo?</label>
             <select id="aiTiming">
               <option value="Subito / entro pochi giorni">Subito / entro pochi giorni</option>
-              <option value="Tra 2-3 settimane (c'è tempo per ordini o personalizzazioni)">Tra 2-3 settimane</option>
-              <option value="Tra oltre 1 mese (programmazione in anticipo)">Tra oltre 1 mese</option>
+              <option value="Tra 2-3 settimane">Tra 2-3 settimane</option>
+              <option value="Tra oltre 1 mese">Tra oltre 1 mese</option>
             </select>
           </div>
           <div class="field">
@@ -814,9 +411,33 @@
       </div>
 
       <div id="aiResultsContainer" class="item-list"></div>
+
+      <!-- Regali Imminenti per festività imminente -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="material-symbols-rounded">event_upcoming</span>
+            <span>Regali Imminenti (Festività In Arrivo)</span>
+          </div>
+          <span class="pill-badge" id="imminentiCount">0</span>
+        </div>
+        <div class="row-2">
+          <input type="text" id="newImmGift" placeholder="Regalo in arrivo / scelto..." />
+          <input type="text" id="newImmOccasion" placeholder="Festività (es. Natale)" />
+        </div>
+        <div class="row-2">
+          <input type="number" id="newImmPrice" placeholder="Budget / Prezzo (€)" min="0" step="1" />
+          <input type="text" id="newImmNote" placeholder="Nota rapida (opz.)" />
+        </div>
+        <button class="btn btn-tonal" id="addImmBtn">
+          <span class="material-symbols-rounded">add_task</span>
+          <span>Aggiungi a Imminenti & Sync Watch</span>
+        </button>
+        <div class="item-list" id="imminentiList"></div>
+      </div>
     </section>
 
-    <!-- TAB 2: PROFILO & PERSONALITÀ -->
+    <!-- TAB 2: PROFILO & WISH LIST -->
     <section class="tab-panel" id="tab-profile">
       <div class="card">
         <div class="card-header">
@@ -834,12 +455,12 @@
 
         <div class="field">
           <label for="personalityTraits">Tratti caratteriali, gusti e sensibilità</label>
-          <textarea id="personalityTraits" placeholder="Descrivi personalità, colori preferiti, cosa la emoziona..."></textarea>
+          <textarea id="personalityTraits"></textarea>
         </div>
 
         <div class="field" id="evolutionField" style="display:none;">
           <label for="evolutionPhase">Fase di crescita attuale (da aggiornare ogni 4-6 mesi)</label>
-          <textarea id="evolutionPhase" placeholder="Es. Gioco simbolico, autonomia, coordinazione, personaggi amati ora..."></textarea>
+          <textarea id="evolutionPhase"></textarea>
         </div>
 
         <button class="btn btn-primary" id="savePersonalityBtn">
@@ -851,19 +472,20 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">
-            <span class="material-symbols-rounded">interests</span>
-            <span>Passioni & Desideri</span>
+            <span class="material-symbols-rounded">bookmark_heart</span>
+            <span>Wish List (Regali Futuri Possibili)</span>
           </div>
           <span class="pill-badge" id="wishesCount">0</span>
         </div>
+        <p class="item-sub">Tutti i desideri e le idee non ancora prese restano qui e sono visibili anche su Watch.</p>
 
         <div class="row-2">
-          <input type="text" id="newWishTitle" placeholder="Nuovo desiderio o passione..." />
-          <input type="text" id="newWishNote" placeholder="Dettaglio / link / nota (opz.)" />
+          <input type="text" id="newWishTitle" placeholder="Nuovo desiderio nella Wish List..." />
+          <input type="text" id="newWishNote" placeholder="Dettaglio / occasione futura (opz.)" />
         </div>
         <button class="btn btn-tonal" id="addWishBtn">
           <span class="material-symbols-rounded">add</span>
-          <span>Aggiungi a Desideri & Passioni</span>
+          <span>Aggiungi alla Wish List</span>
         </button>
 
         <div class="item-list" id="wishesList"></div>
@@ -880,10 +502,6 @@
           </div>
           <span class="pill-badge" id="ownedCount">0</span>
         </div>
-        <p class="item-sub">
-          Elenca oggetti, collezioni o giochi già presenti in casa per evitare doppioni o trovare accessori compatibili.
-        </p>
-
         <div class="row-2">
           <input type="text" id="newOwnedTitle" placeholder="Oggetto / gioco / collezione già posseduta..." />
           <input type="text" id="newOwnedCategory" placeholder="Categoria (es. Tè, Libri, Giochi...)" />
@@ -892,7 +510,6 @@
           <span class="material-symbols-rounded">add_circle</span>
           <span>Aggiungi all'inventario</span>
         </button>
-
         <div class="item-list" id="ownedList"></div>
       </div>
     </section>
@@ -907,7 +524,6 @@
           </div>
           <span class="pill-badge" id="historyTotalBadge">Totale: 0 €</span>
         </div>
-
         <div class="row-2">
           <input type="text" id="newHistGift" placeholder="Cosa hai regalato?" />
           <input type="text" id="newHistOccasion" placeholder="Occasione (es. Natale 2025)" />
@@ -925,22 +541,20 @@
           <span class="material-symbols-rounded">check_circle</span>
           <span>Registra regalo fatto</span>
         </button>
-
         <div class="item-list" id="historyList"></div>
       </div>
     </section>
   </main>
 
-  <!-- BOTTOM NAVIGATION -->
   <nav class="bottom-nav">
     <div class="nav-inner">
       <button class="nav-item active" data-tab="tab-ai">
         <div class="nav-pill"><span class="material-symbols-rounded">auto_awesome</span></div>
-        <span>Consigli IA</span>
+        <span>Consigli</span>
       </button>
       <button class="nav-item" data-tab="tab-profile">
-        <div class="nav-pill"><span class="material-symbols-rounded">person_heart</span></div>
-        <span>Profilo</span>
+        <div class="nav-pill"><span class="material-symbols-rounded">bookmark_heart</span></div>
+        <span>Wish List</span>
       </button>
       <button class="nav-item" data-tab="tab-owned">
         <div class="nav-pill"><span class="material-symbols-rounded">inventory_2</span></div>
@@ -959,14 +573,13 @@
       <div class="card-header">
         <div class="card-title">
           <span class="material-symbols-rounded">tune</span>
-          <span>Impostazioni App & IA</span>
+          <span>Impostazioni App, Watch & IA</span>
         </div>
         <button class="mini-icon-btn" id="closeSettingsBtn">
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
 
-      <!-- Skin Selector -->
       <div class="field">
         <label>Colore Skin & Tema</label>
         <div class="skin-grid">
@@ -993,7 +606,28 @@
         </div>
       </div>
 
-      <!-- AI Provider Configuration -->
+      <!-- JSONBin Sync Settings -->
+      <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
+        <div class="card-header" style="padding:0;">
+          <div class="card-title" style="font-size: 0.9rem;">
+            <span class="material-symbols-rounded">sync</span>
+            <span>JSONBin.io (Sync Watch & Cloud)</span>
+          </div>
+          <button class="btn btn-tonal btn-sm" id="syncNowBtn" type="button">
+            <span class="material-symbols-rounded" style="font-size:16px;">cloud_upload</span>
+            <span>Sync Ora</span>
+          </button>
+        </div>
+        <div class="field">
+          <label for="jsonbinIdInput">JSONBin Bin ID</label>
+          <input type="text" id="jsonbinIdInput" placeholder="Es. 6751a2b3acd3cb34a8b..." />
+        </div>
+        <div class="field">
+          <label for="jsonbinKeyInput">JSONBin X-Master-Key</label>
+          <input type="password" id="jsonbinKeyInput" placeholder="$2a$10$..." />
+        </div>
+      </div>
+
       <div class="field">
         <label for="aiProviderSelect">Motore IA Attivo</label>
         <select id="aiProviderSelect">
@@ -1003,7 +637,6 @@
         </select>
       </div>
 
-      <!-- Gemini API Settings -->
       <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
         <div class="card-title" style="font-size: 0.9rem;">
           <span class="material-symbols-rounded">auto_awesome</span>
@@ -1016,13 +649,12 @@
         <div class="field">
           <label for="geminiModelSelect">Modello Gemini attuale</label>
           <select id="geminiModelSelect">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Consigliato Free)</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Leggero Free)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Free)</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Free)</option>
           </select>
         </div>
       </div>
 
-      <!-- Groq API Settings -->
       <div class="card" style="padding: 14px; gap: 10px; background: var(--surface-container);">
         <div class="card-title" style="font-size: 0.9rem;">
           <span class="material-symbols-rounded">bolt</span>
@@ -1035,9 +667,9 @@
         <div class="field">
           <label for="groqModelSelect">Modello Groq attuale</label>
           <select id="groqModelSelect">
-            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Consigliato Free)</option>
-            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Istantaneo Free)</option>
-            <option value="qwen/qwen3-32b">qwen/qwen3-32b (Ragionamento Free)</option>
+            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Free)</option>
+            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Free)</option>
+            <option value="qwen/qwen3-32b">qwen/qwen3-32b (Free)</option>
           </select>
         </div>
       </div>
@@ -1047,7 +679,6 @@
         <span>Salva impostazioni</span>
       </button>
 
-      <!-- Backup JSON -->
       <div class="row-2">
         <button class="btn btn-outline btn-sm" id="exportJsonBtn">
           <span class="material-symbols-rounded">download</span>
@@ -1063,23 +694,25 @@
   </div>
 
   <script>
-    // Register Service Worker for standalone WebAPK installation on Android/iOS
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
-    const STORAGE_KEY = 'regalo_perfetto_data_v2';
-    const SETTINGS_KEY = 'regalo_perfetto_settings_v2';
+    const STORAGE_KEY = 'regalo_perfetto_data_v3';
+    const SETTINGS_KEY = 'regalo_perfetto_settings_v3';
 
     const defaultData = {
       giulia: {
-        traits: "Sensibile, creativa e attenta ai dettagli artigianali. Ama i momenti di relax tranquilli, gli oggetti curati e i pensieri personalizzati fatti con il cuore.",
+        traits: "Sensibile, creativa e attenta ai dettagli artigianali. Ama i momenti di relax tranquilli, gli oggetti curati e i pensieri personalizzati.",
         evolution: "",
+        imminenti: [
+          { id: 101, gift: "Miscela tè invernale & infusore in vetro", occasion: "Natale", price: 28, note: "Pronto per le feste" }
+        ],
         wishes: [
-          { id: 1, title: "Accessori per degustazione tè e infusi", note: "Teiere particolari, filtri o miscele pregiate" },
-          { id: 2, title: "Materiali per pittura e lavoretti creativi", note: "Colori, pennelli o taccuini di qualità" }
+          { id: 1, title: "Teiera in ghisa smaltata compatta", note: "Wish list futura" },
+          { id: 2, title: "Set acquerelli botanici & blocco carta cotone", note: "Wish list futura" }
         ],
         owned: [
           { id: 1, title: "Scatola porta-tè in legno pirografata", category: "Tè & Casa" },
@@ -1092,10 +725,13 @@
       emily: {
         birthDate: "2023-11-15",
         traits: "Curiosa, vivace, ama il movimento all'aria aperta, le storie illustrate, gli animali e le atmosfere da principessa.",
-        evolution: "Fase 3 anni: grande sviluppo del linguaggio e del gioco simbolico (far finta di), equilibrio su bici senza pedali, prime attività manuali semplici e giochi di ruolo.",
+        evolution: "Fase 3 anni: grande sviluppo del linguaggio e del gioco simbolico, equilibrio su bici senza pedali, prime attività manuali.",
+        imminenti: [
+          { id: 201, gift: "Libro illustrato natalizio con animali del bosco", occasion: "Natale", price: 18, note: "Da leggere insieme" }
+        ],
         wishes: [
-          { id: 1, title: "Libri illustrati con storie di animali o principesse", note: "Pagine robuste e illustrazioni ricche" },
-          { id: 2, title: "Set gioco simbolico / travestimenti", note: "Accessori creativi per inventare storie" }
+          { id: 1, title: "Set gioco simbolico / piccolo teatro o cucina in legno", note: "Wish list futura" },
+          { id: 2, title: "Mantello da principessa / esploratrice", note: "Wish list futura" }
         ],
         owned: [
           { id: 1, title: "Bici senza pedali (balance bike)", category: "Sport & Aria aperta" },
@@ -1113,20 +749,17 @@
       geminiKey: '',
       geminiModel: 'gemini-2.5-flash',
       groqKey: '',
-      groqModel: 'llama-3.3-70b-versatile'
+      groqModel: 'llama-3.3-70b-versatile',
+      jsonbinId: '',
+      jsonbinKey: ''
     };
 
     let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultData;
     let appSettings = { ...defaultSettings, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}) };
     let currentProfile = 'giulia';
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
-    }
-
-    function saveSettings() {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings));
-    }
+    function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
+    function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(appSettings)); }
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1141,10 +774,7 @@
       let years = now.getFullYear() - birth.getFullYear();
       let months = now.getMonth() - birth.getMonth();
       if (now.getDate() < birth.getDate()) months--;
-      if (months < 0) {
-        years--;
-        months += 12;
-      }
+      if (months < 0) { years--; months += 12; }
       return `${years} anni e ${months} mesi`;
     }
 
@@ -1174,20 +804,67 @@
       }
     }
 
+    function buildWatchPayload() {
+      const formatProfile = (p) => ({
+        imminenti: (p.imminenti || []).map(i => ({
+          title: i.gift || i.title || '',
+          occasion: i.occasion || '',
+          price: Number(i.price) || 0,
+          note: i.note || ''
+        })),
+        wishlist: (p.wishes || []).map(w => ({
+          title: w.title || '',
+          note: w.note || ''
+        }))
+      });
+      return {
+        updatedAt: new Date().toISOString(),
+        giulia: formatProfile(appData.giulia),
+        emily: formatProfile(appData.emily)
+      };
+    }
+
+    async function pushToJsonBin(silent = false) {
+      const binId = (appSettings.jsonbinId || '').trim();
+      const masterKey = (appSettings.jsonbinKey || '').trim();
+      if (!binId || !masterKey) {
+        if (!silent) showToast('Inserisci Bin ID e Key JSONBin');
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Master-Key': masterKey
+          },
+          body: JSON.stringify(buildWatchPayload())
+        });
+        if (!res.ok) throw new Error('JSONBin HTTP error');
+        if (!silent) showToast('Sincronizzato con Watch!');
+      } catch {
+        if (!silent) showToast('Errore sincronizzazione JSONBin');
+      }
+    }
+
     function renderProfile() {
       document.body.setAttribute('data-profile', currentProfile);
       applySkin(appSettings.skin);
 
       const isGiulia = currentProfile === 'giulia';
       const pData = appData[currentProfile];
+      pData.imminenti = pData.imminenti || [];
+      pData.wishes = pData.wishes || [];
+      pData.owned = pData.owned || [];
+      pData.history = pData.history || [];
 
       document.getElementById('headerSubtitle').textContent = isGiulia
         ? 'Profilo attivo: Giulia (Moglie)'
         : `Profilo attivo: Emily (${computeEmilyAge()})`;
 
       document.getElementById('aiContextInfo').textContent = isGiulia
-        ? 'Analizza personalità stabile, passioni, oggetti già posseduti e storico regali esclusivamente per Giulia.'
-        : `Analizza personalità in evoluzione (${computeEmilyAge()}), passioni, giochi già posseduti e storico regali esclusivamente per Emily.`;
+        ? 'Analizza personalità stabile, wish list, oggetti già posseduti e storico regali esclusivamente per Giulia.'
+        : `Analizza personalità in evoluzione (${computeEmilyAge()}), wish list, giochi già posseduti e storico regali esclusivamente per Emily.`;
 
       document.getElementById('personalityTitle').textContent = isGiulia
         ? 'Personalità & Stile di Giulia'
@@ -1203,10 +880,33 @@
         document.getElementById('emilyComputedAge').textContent = `Età calcolata oggi: ${computeEmilyAge()}`;
         document.getElementById('evolutionPhase').value = pData.evolution || '';
       }
-
       document.getElementById('personalityTraits').value = pData.traits || '';
 
-      // Render Wishes
+      // Render Imminenti
+      const immList = document.getElementById('imminentiList');
+      immList.innerHTML = '';
+      document.getElementById('imminentiCount').textContent = pData.imminenti.length;
+      pData.imminenti.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'item-row';
+        div.innerHTML = `
+          <div class="item-main">
+            <div class="item-title">${escapeHtml(item.gift)}</div>
+            <div class="item-sub">${escapeHtml(item.occasion || '')} • ${item.price || 0} €${item.note ? ' • ' + escapeHtml(item.note) : ''}</div>
+          </div>
+          <div class="item-actions">
+            <button class="mini-icon-btn" title="Regalo fatto" onclick="markImminenteDone(${item.id})">
+              <span class="material-symbols-rounded">check</span>
+            </button>
+            <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('imminenti', ${item.id})">
+              <span class="material-symbols-rounded">delete</span>
+            </button>
+          </div>
+        `;
+        immList.appendChild(div);
+      });
+
+      // Render Wish List (futuri possibili non presi)
       const wishesList = document.getElementById('wishesList');
       wishesList.innerHTML = '';
       document.getElementById('wishesCount').textContent = pData.wishes.length;
@@ -1219,8 +919,8 @@
             ${item.note ? `<div class="item-sub">${escapeHtml(item.note)}</div>` : ''}
           </div>
           <div class="item-actions">
-            <button class="mini-icon-btn" title="Segna come regalato" onclick="promoteWishToHistory(${item.id})">
-              <span class="material-symbols-rounded">redeem</span>
+            <button class="mini-icon-btn" title="Sposta in Regali Imminenti" onclick="moveWishToImminenti(${item.id})">
+              <span class="material-symbols-rounded">event_upcoming</span>
             </button>
             <button class="mini-icon-btn" title="Elimina" onclick="deleteItem('wishes', ${item.id})">
               <span class="material-symbols-rounded">delete</span>
@@ -1280,60 +980,86 @@
 
     function escapeHtml(str) {
       return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     window.deleteItem = function(section, id) {
       appData[currentProfile][section] = appData[currentProfile][section].filter(x => x.id !== id);
       saveData();
       renderProfile();
+      if (section === 'imminenti' || section === 'wishes') pushToJsonBin(true);
       showToast('Elemento rimosso');
     };
 
-    window.promoteWishToHistory = function(id) {
-      const wish = appData[currentProfile].wishes.find(x => x.id === id);
+    window.moveWishToImminenti = function(id) {
+      const p = appData[currentProfile];
+      const wish = p.wishes.find(x => x.id === id);
       if (!wish) return;
-      appData[currentProfile].wishes = appData[currentProfile].wishes.filter(x => x.id !== id);
-      appData[currentProfile].history.unshift({
+      p.wishes = p.wishes.filter(x => x.id !== id);
+      p.imminenti.unshift({
         id: Date.now(),
         gift: wish.title,
-        occasion: document.getElementById('aiOccasion').value || 'Regalo',
+        occasion: document.getElementById('aiOccasion').value || 'Prossima festività',
         price: Number(document.getElementById('aiBudget').value) || 0,
-        rating: 'Adorato ★★★★★'
-      });
-      appData[currentProfile].owned.unshift({
-        id: Date.now() + 1,
-        title: wish.title,
-        category: 'Regalo ricevuto'
+        note: wish.note || 'Spostato da Wish List'
       });
       saveData();
       renderProfile();
-      showToast('Spostato in Storico e Posseduti!');
+      pushToJsonBin(true);
+      showToast('Spostato in Regali Imminenti & Watch!');
     };
 
-    window.acceptAiSuggestion = function(title, estimatedPrice) {
-      const occasion = document.getElementById('aiOccasion').value;
-      appData[currentProfile].history.unshift({
+    window.markImminenteDone = function(id) {
+      const p = appData[currentProfile];
+      const target = p.imminenti.find(x => x.id === id);
+      if (!target) return;
+      p.imminenti = p.imminenti.filter(x => x.id !== id);
+      p.history.unshift({
+        id: Date.now(),
+        gift: target.gift,
+        occasion: target.occasion || 'Occasione',
+        price: Number(target.price) || 0,
+        rating: 'Adorato ★★★★★'
+      });
+      p.owned.unshift({
+        id: Date.now() + 1,
+        title: target.gift,
+        category: target.occasion || 'Regalo fatto'
+      });
+      saveData();
+      renderProfile();
+      pushToJsonBin(true);
+      showToast('Regalo completato e salvato nello Storico!');
+    };
+
+    window.moveIdeaToImminenti = function(title, price) {
+      const occasion = document.getElementById('aiOccasion').value || 'Prossima festività';
+      appData[currentProfile].imminenti.unshift({
         id: Date.now(),
         gift: title,
-        occasion: occasion,
-        price: estimatedPrice,
-        rating: 'Adorato ★★★★★'
-      });
-      appData[currentProfile].owned.unshift({
-        id: Date.now() + 1,
-        title: title,
-        category: `Regalo (${occasion})`
+        occasion,
+        price: Number(price) || 0,
+        note: 'Proposta da Regalo Perfetto'
       });
       saveData();
       renderProfile();
-      showToast('Regalo registrato nello storico!');
+      pushToJsonBin(true);
+      showToast('Aggiunto ai Regali Imminenti & Watch!');
     };
 
-    // Profile Switcher Events
+    window.keepIdeaInWishlist = function(title) {
+      appData[currentProfile].wishes.unshift({
+        id: Date.now(),
+        title,
+        note: 'Idea futura da Wish List'
+      });
+      saveData();
+      renderProfile();
+      pushToJsonBin(true);
+      showToast('Salvato nella Wish List!');
+    };
+
     document.querySelectorAll('.profile-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
@@ -1343,7 +1069,6 @@
       });
     });
 
-    // Bottom Navigation Events
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -1353,17 +1078,13 @@
       });
     });
 
-    // Save Personality
     document.getElementById('savePersonalityBtn').addEventListener('click', () => {
       appData[currentProfile].traits = document.getElementById('personalityTraits').value.trim();
-      if (currentProfile === 'emily') {
-        appData.emily.evolution = document.getElementById('evolutionPhase').value.trim();
-      }
+      if (currentProfile === 'emily') appData.emily.evolution = document.getElementById('evolutionPhase').value.trim();
       saveData();
       showToast('Profilo salvato!');
     });
 
-    // Add Wish
     document.getElementById('addWishBtn').addEventListener('click', () => {
       const title = document.getElementById('newWishTitle').value.trim();
       const note = document.getElementById('newWishNote').value.trim();
@@ -1373,10 +1094,27 @@
       document.getElementById('newWishNote').value = '';
       saveData();
       renderProfile();
-      showToast('Desiderio aggiunto');
+      pushToJsonBin(true);
+      showToast('Aggiunto alla Wish List & Watch!');
     });
 
-    // Add Owned
+    document.getElementById('addImmBtn').addEventListener('click', () => {
+      const gift = document.getElementById('newImmGift').value.trim();
+      const occasion = document.getElementById('newImmOccasion').value.trim() || 'Prossima festività';
+      const price = Number(document.getElementById('newImmPrice').value) || 0;
+      const note = document.getElementById('newImmNote').value.trim();
+      if (!gift) return;
+      appData[currentProfile].imminenti.unshift({ id: Date.now(), gift, occasion, price, note });
+      document.getElementById('newImmGift').value = '';
+      document.getElementById('newImmOccasion').value = '';
+      document.getElementById('newImmPrice').value = '';
+      document.getElementById('newImmNote').value = '';
+      saveData();
+      renderProfile();
+      pushToJsonBin(true);
+      showToast('Aggiunto a Imminenti & Watch!');
+    });
+
     document.getElementById('addOwnedBtn').addEventListener('click', () => {
       const title = document.getElementById('newOwnedTitle').value.trim();
       const category = document.getElementById('newOwnedCategory').value.trim();
@@ -1389,7 +1127,6 @@
       showToast('Aggiunto ai posseduti');
     });
 
-    // Add History
     document.getElementById('addHistoryBtn').addEventListener('click', () => {
       const gift = document.getElementById('newHistGift').value.trim();
       const occasion = document.getElementById('newHistOccasion').value.trim() || 'Regalo';
@@ -1405,7 +1142,6 @@
       showToast('Regalo salvato nello storico');
     });
 
-    // Settings Modal Logic
     const settingsModal = document.getElementById('settingsModal');
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
       document.getElementById('aiProviderSelect').value = appSettings.aiProvider;
@@ -1413,19 +1149,15 @@
       document.getElementById('geminiModelSelect').value = appSettings.geminiModel;
       document.getElementById('groqKeyInput').value = appSettings.groqKey;
       document.getElementById('groqModelSelect').value = appSettings.groqModel;
+      document.getElementById('jsonbinIdInput').value = appSettings.jsonbinId || '';
+      document.getElementById('jsonbinKeyInput').value = appSettings.jsonbinKey || '';
       applySkin(appSettings.skin);
       settingsModal.classList.add('open');
     });
 
-    document.getElementById('closeSettingsBtn').addEventListener('click', () => {
-      settingsModal.classList.remove('open');
-    });
-
+    document.getElementById('closeSettingsBtn').addEventListener('click', () => settingsModal.classList.remove('open'));
     document.querySelectorAll('.skin-option').forEach(btn => {
-      btn.addEventListener('click', () => {
-        appSettings.skin = btn.dataset.skin;
-        applySkin(appSettings.skin);
-      });
+      btn.addEventListener('click', () => { appSettings.skin = btn.dataset.skin; applySkin(appSettings.skin); });
     });
 
     document.getElementById('saveSettingsBtn').addEventListener('click', () => {
@@ -1434,13 +1166,21 @@
       appSettings.geminiModel = document.getElementById('geminiModelSelect').value;
       appSettings.groqKey = document.getElementById('groqKeyInput').value.trim();
       appSettings.groqModel = document.getElementById('groqModelSelect').value;
+      appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
+      appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
       saveSettings();
       updateEngineBadge();
       settingsModal.classList.remove('open');
       showToast('Impostazioni salvate!');
     });
 
-    // JSON Export / Import
+    document.getElementById('syncNowBtn').addEventListener('click', () => {
+      appSettings.jsonbinId = document.getElementById('jsonbinIdInput').value.trim();
+      appSettings.jsonbinKey = document.getElementById('jsonbinKeyInput').value.trim();
+      saveSettings();
+      pushToJsonBin(false);
+    });
+
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1459,19 +1199,13 @@
         try {
           const parsed = JSON.parse(ev.target.result);
           if (parsed.giulia && parsed.emily) {
-            appData = parsed;
-            saveData();
-            renderProfile();
-            showToast('Backup ripristinato!');
+            appData = parsed; saveData(); renderProfile(); showToast('Backup ripristinato!');
           }
-        } catch {
-          showToast('File JSON non valido');
-        }
+        } catch { showToast('File JSON non valido'); }
       };
       reader.readAsText(file);
     });
 
-    // AI Generation Logic (Gemini Free / Groq Free / Smart Local Fallback)
     function buildPrompt() {
       const isGiulia = currentProfile === 'giulia';
       const p = appData[currentProfile];
@@ -1480,88 +1214,36 @@
       const timing = document.getElementById('aiTiming').value;
       const extra = document.getElementById('aiNote').value.trim();
 
-      return `Sei l'agente IA "Regalo Perfetto". Devi suggerire esattamente 4 idee regalo mirate SOLO per ${isGiulia ? 'Giulia (moglie adulta)' : `Emily (figlia, età attuale: ${computeEmilyAge()})`}.
-Non mescolare mai gusti da adulto con quelli da bambina.
-Occasione: ${occasion}
-Budget massimo: ${budget} €
-Tempistica: ${timing}
-Vincolo extra utente: ${extra || 'Nessuno'}
-
-Personalità ${isGiulia ? '(stabile nel tempo)' : '(in rapida evoluzione per la sua età)'}: ${p.traits}
+      return `Sei l'agente IA "Regalo Perfetto". Suggerisci esattamente 4 idee regalo mirate SOLO per ${isGiulia ? 'Giulia (moglie adulta)' : `Emily (figlia, età attuale: ${computeEmilyAge()})`}.
+Occasione: ${occasion} | Budget massimo: ${budget} € | Tempistica: ${timing} | Vincolo extra: ${extra || 'Nessuno'}
+Personalità: ${p.traits}
 ${!isGiulia ? `Fase evolutiva attuale: ${p.evolution}` : ''}
+Wish List attuale: ${p.wishes.map(w => w.title).join(', ') || 'Nessuna'}
+Già posseduto (evita doppioni): ${p.owned.map(o => o.title).join(', ') || 'Nessuno'}
+Storico già fatto (non riproporre): ${p.history.map(h => h.gift).join(', ') || 'Nessuno'}
 
-Passioni e Desideri annotati:
-${p.wishes.map(w => `- ${w.title} (${w.note || ''})`).join('\n') || '- Nessuno'}
-
-Oggetti GIÀ POSSEDUTI (evita doppioni identici, proponi eventualmente complementi compatibili):
-${p.owned.map(o => `- ${o.title} [${o.category || ''}]`).join('\n') || '- Nessuno'}
-
-Storico REGALI GIÀ FATTI (non riproporre):
-${p.history.map(h => `- ${h.gift} (${h.occasion}, ${h.rating})`).join('\n') || '- Nessuno'}
-
-Rispondi SOLO con un array JSON valido di 4 oggetti, senza markdown, con questa struttura esatta:
-[
-  {
-    "title": "Nome concreto del regalo",
-    "price": 45,
-    "reason": "Perché è perfetto per la sua personalità/fase attuale e come evita doppioni rispetto a ciò che ha già"
-  }
-]`;
+Rispondi SOLO con un array JSON valido di 4 oggetti:
+[{"title": "...", "price": 35, "reason": "..."}]`;
     }
 
     function generateLocalSmartIdeas() {
       const isGiulia = currentProfile === 'giulia';
-      const p = appData[currentProfile];
       const budget = Number(document.getElementById('aiBudget').value) || 50;
       const occasion = document.getElementById('aiOccasion').value;
-
       if (isGiulia) {
         return [
-          {
-            title: p.wishes[0] ? `Set curato: ${p.wishes[0].title}` : "Degustazione di tè sfusi rari con infusore in vetro",
-            price: Math.min(budget, 42),
-            reason: `Allineato alle sue passioni e al budget per ${occasion}, evitando doppioni rispetto agli oggetti già in casa.`
-          },
-          {
-            title: "Kit creativo artigianale con materiali naturali e dedica incisa",
-            price: Math.min(budget, 35),
-            reason: "Valorizza il suo lato creativo e sensibile ai dettagli fatti con cura."
-          },
-          {
-            title: "Voucher esperienza relax / degustazione pomeridiana",
-            price: budget,
-            reason: "Regalo immateriale che non occupa spazio e non rischia di sovrapporsi a oggetti già posseduti."
-          },
-          {
-            title: "Accessorio complementare per la sua collezione attuale",
-            price: Math.min(budget, 28),
-            reason: "Integra ciò che già possiede aggiungendo valore senza creare duplicati."
-          }
-        ];
-      } else {
-        return [
-          {
-            title: "Libro illustrato interattivo con storie di animali e natura",
-            price: Math.min(budget, 22),
-            reason: `Perfetto per la fase evolutiva attuale (${computeEmilyAge()}), stimola il linguaggio e la fantasia.`
-          },
-          {
-            title: "Set gioco simbolico creativo in legno",
-            price: Math.min(budget, 38),
-            reason: "Ideale per il gioco di ruolo ('far finta di') tipico dei 3 anni, diverso da ciò che già possiede."
-          },
-          {
-            title: "Accessorio sicurezza o esplorazione per avventure in bici/parco",
-            price: Math.min(budget, 32),
-            reason: "Completa le attività all'aria aperta che già ama senza duplicare i mezzi che usa."
-          },
-          {
-            title: "Kit travestimento leggero + micro-storia della buonanotte",
-            price: Math.min(budget, 30),
-            reason: "Asseconda l'immaginazione e i temi fiabeschi adatti alla sua età."
-          }
+          { title: "Miscellanea di tè in foglia pregiati con barattolo ermetico", price: Math.min(budget, 32), reason: `Ideale per ${occasion} e coerente con la sua passione per il tè senza duplicare ciò che già possiede.` },
+          { title: "Carnet di carta pesante per acquerelli o schizzi creativi", price: Math.min(budget, 26), reason: "Adatto alla sua anima creativa e facile da usare in momenti di relax." },
+          { title: "Esperienza di degustazione o pausa relax dedicata", price: budget, reason: "Zero ingombro in casa e grande valore affettivo." },
+          { title: "Accessorio complementare per infusi o scrittura", price: Math.min(budget, 24), reason: "Completa l'attrezzatura già presente senza creare doppioni." }
         ];
       }
+      return [
+        { title: "Albo illustrato con storie d'avventura e animali", price: Math.min(budget, 20), reason: `Perfetto per ${computeEmilyAge()}, accompagna la crescita linguistica e la lettura serale.` },
+        { title: "Set gioco simbolico in legno (piccolo negozio / cucina)", price: Math.min(budget, 38), reason: "Stimola il gioco di ruolo ('far finta di') tipico dei 3 anni." },
+        { title: "Accessorio da passeggio o esplorazione all'aperto", price: Math.min(budget, 28), reason: "Valorizza la sua energia all'aria aperta senza duplicare bici o slittino." },
+        { title: "Piccolo costume / mantello fantastico con storia dedicata", price: Math.min(budget, 25), reason: "Asseconda l'immaginazione fiabesca della sua età attuale." }
+      ];
     }
 
     document.getElementById('generateIdeasBtn').addEventListener('click', async () => {
@@ -1569,11 +1251,10 @@ Rispondi SOLO con un array JSON valido di 4 oggetti, senza markdown, con questa 
       const container = document.getElementById('aiResultsContainer');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span><span>Analisi profilo ${currentProfile === 'giulia' ? 'Giulia' : 'Emily'}...</span>`;
+      btn.innerHTML = `<span class="spinner"></span><span>Analisi in corso...</span>`;
 
       let ideas = [];
       const prompt = buildPrompt();
-
       try {
         if (appSettings.aiProvider === 'gemini' && appSettings.geminiKey) {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${appSettings.geminiModel}:generateContent?key=${encodeURIComponent(appSettings.geminiKey)}`;
@@ -1585,54 +1266,51 @@ Rispondi SOLO con un array JSON valido di 4 oggetti, senza markdown, con questa 
               generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
             })
           });
-          if (!res.ok) throw new Error('Errore chiamata Gemini API');
+          if (!res.ok) throw new Error('Gemini API error');
           const data = await res.json();
-          const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '[]';
-          ideas = JSON.parse(rawText.replace(/```json|```/g, '').trim());
+          const raw = (data.candidates?.[0]?.content?.parts?.[0]?.text || '[]').replace(/```json|```/g, '').trim();
+          ideas = JSON.parse(raw);
         } else if (appSettings.aiProvider === 'groq' && appSettings.groqKey) {
           const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Authorization': `Bearer ${appSettings.groqKey}`
-            },
-            body: JSON.stringify({
-              model: appSettings.groqModel,
-              messages: [{ role: 'user', content: prompt }],
-              temperature: 0.7
-            })
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appSettings.groqKey}` },
+            body: JSON.stringify({ model: appSettings.groqModel, messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
           });
-          if (!res.ok) throw new Error('Errore chiamata Groq API');
+          if (!res.ok) throw new Error('Groq API error');
           const data = await res.json();
-          const rawText = data.choices?.[0]?.message?.content || '[]';
-          const jsonMatch = rawText.match(/\[[\s\S]*\]/);
-          ideas = JSON.parse(jsonMatch ? jsonMatch[0] : rawText);
+          const raw = data.choices?.[0]?.message?.content || '[]';
+          const m = raw.match(/\[[\s\S]*\]/);
+          ideas = JSON.parse(m ? m[0] : raw);
         } else {
-          await new Promise(r => setTimeout(r, 450));
+          await new Promise(r => setTimeout(r, 400));
           ideas = generateLocalSmartIdeas();
         }
-      } catch (err) {
-        showToast('Fallback offline attivo (verifica API Key)');
+      } catch {
+        showToast('Fallback offline attivo');
         ideas = generateLocalSmartIdeas();
       }
 
       container.innerHTML = '';
       ideas.forEach(idea => {
-        const card = document.createElement('div');
-        card.className = 'ai-card';
         const safeTitle = escapeHtml(idea.title);
         const safeReason = escapeHtml(idea.reason);
         const price = Number(idea.price) || 0;
+        const card = document.createElement('div');
+        card.className = 'ai-card';
         card.innerHTML = `
           <div class="ai-top">
             <div class="item-title">${safeTitle}</div>
             <div class="ai-price">~ ${price} €</div>
           </div>
           <div class="ai-reason">${safeReason}</div>
-          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
-            <button class="btn btn-tonal btn-sm" onclick="acceptAiSuggestion('${safeTitle.replace(/'/g, "\'")}', ${price})">
-              <span class="material-symbols-rounded" style="font-size:16px;">check</span>
-              <span>Ho scelto questo regalo</span>
+          <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:4px;">
+            <button class="btn btn-outline btn-sm" onclick="keepIdeaInWishlist('${safeTitle.replace(/'/g, "\'")}')">
+              <span class="material-symbols-rounded" style="font-size:16px;">bookmark_add</span>
+              <span>In Wish List</span>
+            </button>
+            <button class="btn btn-primary btn-sm" onclick="moveIdeaToImminenti('${safeTitle.replace(/'/g, "\'")}', ${price})">
+              <span class="material-symbols-rounded" style="font-size:16px;">event_upcoming</span>
+              <span>Imminente & Watch</span>
             </button>
           </div>
         `;
@@ -1643,7 +1321,6 @@ Rispondi SOLO con un array JSON valido di 4 oggetti, senza markdown, con questa 
       btn.innerHTML = origHtml;
     });
 
-    // Init
     renderProfile();
   </script>
 </body>

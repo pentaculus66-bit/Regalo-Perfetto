@@ -1,7 +1,7 @@
 {
   "name": "Regalo Perfetto",
   "short_name": "Regalo Perfetto",
-  "description": "Gestione desideri, passioni, storico regali e consulente IA per Giulia ed Emily.",
+  "description": "Gestione desideri, passioni, regali imminenti, wish list, storico e consulente IA per Giulia ed Emily.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
