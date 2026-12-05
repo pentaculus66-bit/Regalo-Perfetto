@@ -663,8 +663,11 @@
         <div class="field">
           <label for="geminiModelSelect">Modello Gemini attuale</label>
           <select id="geminiModelSelect">
-            <option value="gemini-2.5-flash">gemini-2.5-flash (Free)</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Free)</option>
+            <option value="auto">Auto (Rileva miglior modello Free attivo)</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+            <option value="gemini-flash-latest">gemini-flash-latest</option>
           </select>
         </div>
         <button class="btn btn-tonal btn-sm" id="testGeminiBtn" type="button">
@@ -693,9 +696,10 @@
         <div class="field">
           <label for="groqModelSelect">Modello Groq attuale</label>
           <select id="groqModelSelect">
-            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Free)</option>
-            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Free)</option>
-            <option value="qwen/qwen3-32b">qwen/qwen3-32b (Free)</option>
+            <option value="auto">Auto (Rileva miglior modello Groq attivo)</option>
+            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile</option>
+            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant</option>
+            <option value="meta-llama/llama-4-scout-17b-16e-instruct">meta-llama/llama-4-scout-17b-16e-instruct</option>
           </select>
         </div>
         <button class="btn btn-tonal btn-sm" id="testGroqBtn" type="button">
@@ -811,9 +815,9 @@
       skin: 'oled',
       aiProvider: 'gemini',
       geminiKey: '',
-      geminiModel: 'gemini-2.5-flash',
+      geminiModel: 'auto',
       groqKey: '',
-      groqModel: 'llama-3.3-70b-versatile',
+      groqModel: 'auto',
       jsonbinId: '',
       jsonbinKey: ''
     };
@@ -919,28 +923,119 @@
       el.textContent = text;
     }
 
+    async function resolveGeminiModel(key, preferredModel) {
+      if (preferredModel && preferredModel !== 'auto') return preferredModel;
+      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+      const res = await fetch(listUrl);
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const models = (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''));
+      const priority = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-1.5-flash'];
+      for (const p of priority) {
+        if (models.includes(p)) return p;
+      }
+      const anyFlash = models.find(m => m.includes('flash') && !m.includes('image') && !m.includes('audio'));
+      if (anyFlash) return anyFlash;
+      if (models.length > 0) return models[0];
+      throw new Error('Nessun modello generateContent disponibile per questa API Key');
+    }
+
+    async function callGeminiApi(key, preferredModel, promptText, temp = 0.85, jsonMode = true) {
+      const model = await resolveGeminiModel(key, preferredModel);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const body = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { temperature: temp }
+      };
+      if (jsonMode) body.generationConfig.responseMimeType = "application/json";
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return { text, modelUsed: model };
+    }
+
+    async function resolveGroqModel(key, preferredModel) {
+      if (preferredModel && preferredModel !== 'auto') return preferredModel;
+      const res = await fetch('https://api.groq.com/openai/v1/models', {
+        headers: { 'Authorization': `Bearer ${key}` }
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const ids = (data.data || []).map(m => m.id);
+      const priority = [
+        'llama-3.3-70b-versatile',
+        'meta-llama/llama-4-scout-17b-16e-instruct',
+        'llama-3.1-8b-instant',
+        'openai/gpt-oss-20b'
+      ];
+      for (const p of priority) {
+        if (ids.includes(p)) return p;
+      }
+      const anyChat = ids.find(id => !id.includes('whisper') && !id.includes('guard') && !id.includes('tts'));
+      if (anyChat) return anyChat;
+      throw new Error('Nessun modello chat attivo su Groq per questa chiave');
+    }
+
+    async function callGroqApi(key, preferredModel, promptText, temp = 0.85) {
+      const model = await resolveGroqModel(key, preferredModel);
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${key}`
+        },
+        body: JSON.stringify({
+          model,
+          messages: [{ role: 'user', content: promptText }],
+          temperature: temp
+        })
+      });
+      if (!res.ok) {
+        let detail = `HTTP ${res.status}`;
+        try { const j = await res.json(); if (j.error?.message) detail += `: ${j.error.message}`; } catch {}
+        throw new Error(detail);
+      }
+      const data = await res.json();
+      const text = data.choices?.[0]?.message?.content || '';
+      return { text, modelUsed: model };
+    }
+
     document.getElementById('testGeminiBtn').addEventListener('click', async () => {
       const key = document.getElementById('geminiKeyInput').value.trim();
       const model = document.getElementById('geminiModelSelect').value;
       if (!key) {
-        setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini.');
+        setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini (inizia con AIza...).');
         return;
       }
-      setTestBadge('geminiTestResult', true, 'Test in corso...');
+      if (!key.startsWith('AIza')) {
+        setTestBadge('geminiTestResult', false, 'Attenzione: una chiave Google AI Studio inizia con "AIza...".');
+        return;
+      }
+      setTestBadge('geminiTestResult', true, 'Verifica modelli e connessione in corso...');
       try {
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: 'Rispondi solo OK' }] }] })
-        });
-        if (!res.ok) {
-          const errText = await res.text();
-          throw new Error(`HTTP ${res.status}`);
-        }
-        setTestBadge('geminiTestResult', true, `Connessione riuscita con ${model}! Ora puoi salvare.`);
+        const res = await callGeminiApi(key, model, 'Rispondi solo OK', 0.2, false);
+        setTestBadge('geminiTestResult', true, `Connesso! Modello attivo: ${res.modelUsed}. Premi Salva impostazioni.`);
       } catch (e) {
-        setTestBadge('geminiTestResult', false, `Test fallito (${e.message}). Controlla chiave o quota free.`);
+        setTestBadge('geminiTestResult', false, `Errore Gemini: ${e.message}`);
       }
     });
 
@@ -948,27 +1043,19 @@
       const key = document.getElementById('groqKeyInput').value.trim();
       const model = document.getElementById('groqModelSelect').value;
       if (!key) {
-        setTestBadge('groqTestResult', false, 'Inserisci prima una API Key Groq.');
+        setTestBadge('groqTestResult', false, 'Inserisci prima una API Key Groq (inizia con gsk_...).');
         return;
       }
-      setTestBadge('groqTestResult', true, 'Test in corso...');
+      if (!key.startsWith('gsk_')) {
+        setTestBadge('groqTestResult', false, 'Attenzione: una chiave Groq Console inizia con "gsk_...".');
+        return;
+      }
+      setTestBadge('groqTestResult', true, 'Verifica modelli e connessione in corso...');
       try {
-        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${key}`
-          },
-          body: JSON.stringify({
-            model,
-            messages: [{ role: 'user', content: 'Rispondi solo OK' }],
-            max_tokens: 5
-          })
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        setTestBadge('groqTestResult', true, `Connessione riuscita con ${model}! Ora puoi salvare.`);
+        const res = await callGroqApi(key, model, 'Rispondi solo OK', 0.2);
+        setTestBadge('groqTestResult', true, `Connesso! Modello attivo: ${res.modelUsed}. Premi Salva impostazioni.`);
       } catch (e) {
-        setTestBadge('groqTestResult', false, `Test fallito (${e.message}). Verifica la chiave gsk_...`);
+        setTestBadge('groqTestResult', false, `Errore Groq: ${e.message}`);
       }
     });
 
@@ -1414,6 +1501,7 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
       const moreBtn = document.getElementById('generateMoreIdeasBtn');
       const container = document.getElementById('aiResultsContainer');
       const moreRow = document.getElementById('aiMoreActionsRow');
+      const badge = document.getElementById('activeEngineBadge');
 
       if (mode === 'fresh') {
         sessionProposedTitles = [];
@@ -1434,39 +1522,29 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
       const excludeList = mode === 'randomize' ? [] : sessionProposedTitles;
       let ideas = [];
       const prompt = buildPrompt(excludeList);
+      const temp = mode === 'randomize' ? 1.0 : 0.85;
 
       try {
         if (appSettings.aiProvider === 'gemini' && appSettings.geminiKey) {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${appSettings.geminiModel}:generateContent?key=${encodeURIComponent(appSettings.geminiKey)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json", temperature: mode === 'randomize' ? 1.0 : 0.85 }
-            })
-          });
-          if (!res.ok) throw new Error('Gemini API error');
-          const data = await res.json();
-          const raw = (data.candidates?.[0]?.content?.parts?.[0]?.text || '[]').replace(/```json|```/g, '').trim();
-          ideas = JSON.parse(raw);
-        } else if (appSettings.aiProvider === 'groq' && appSettings.groqKey) {
-          const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appSettings.groqKey}` },
-            body: JSON.stringify({ model: appSettings.groqModel, messages: [{ role: 'user', content: prompt }], temperature: mode === 'randomize' ? 1.0 : 0.85 })
-          });
-          if (!res.ok) throw new Error('Groq API error');
-          const data = await res.json();
-          const raw = data.choices?.[0]?.message?.content || '[]';
+          const out = await callGeminiApi(appSettings.geminiKey, appSettings.geminiModel, prompt, temp, true);
+          const raw = out.text.replace(/```json|```/g, '').trim();
           const m = raw.match(/\[[\s\S]*\]/);
           ideas = JSON.parse(m ? m[0] : raw);
+          badge.textContent = `Gemini • ${out.modelUsed}`;
+        } else if (appSettings.aiProvider === 'groq' && appSettings.groqKey) {
+          const out = await callGroqApi(appSettings.groqKey, appSettings.groqModel, prompt, temp);
+          const raw = out.text.replace(/```json|```/g, '').trim();
+          const m = raw.match(/\[[\s\S]*\]/);
+          ideas = JSON.parse(m ? m[0] : raw);
+          badge.textContent = `Groq • ${out.modelUsed.split('/').pop()}`;
         } else {
           await new Promise(r => setTimeout(r, 350));
           ideas = generateLocalSmartIdeas(excludeList, batchCounter);
+          badge.textContent = 'Motore Smart Locale';
         }
-      } catch {
-        showToast('Fallback offline attivo');
+      } catch (err) {
+        showToast(`API errore (${err.message}) → uso locale`);
+        badge.textContent = 'Fallback Locale (Errore API)';
         ideas = generateLocalSmartIdeas(excludeList, batchCounter);
       }
 
