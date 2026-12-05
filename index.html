@@ -658,7 +658,7 @@
         </div>
         <div class="field">
           <label for="geminiKeyInput">API Key Google AI Studio</label>
-          <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." />
+          <input type="password" id="geminiKeyInput" placeholder="Inserisci API Key Gemini (es. AIza... o AQ...)" />
         </div>
         <div class="field">
           <label for="geminiModelSelect">Modello Gemini attuale</label>
@@ -1026,10 +1026,7 @@
         setTestBadge('geminiTestResult', false, 'Inserisci prima una API Key Gemini (inizia con AIza...).');
         return;
       }
-      if (!key.startsWith('AIza')) {
-        setTestBadge('geminiTestResult', false, 'Attenzione: una chiave Google AI Studio inizia con "AIza...".');
-        return;
-      }
+
       setTestBadge('geminiTestResult', true, 'Verifica modelli e connessione in corso...');
       try {
         const res = await callGeminiApi(key, model, 'Rispondi solo OK', 0.2, false);
