@@ -1249,10 +1249,13 @@
       });
       document.getElementById('historyTotalBadge').textContent = `Totale: ${total} €`;
 
-      document.getElementById('aiResultsContainer').innerHTML = '';
-      document.getElementById('aiMoreActionsRow').style.display = 'none';
-      sessionProposedTitles = [];
-      batchCounter = 0;
+      if (renderProfile._clearAiOnProfileSwitch) {
+        document.getElementById('aiResultsContainer').innerHTML = '';
+        document.getElementById('aiMoreActionsRow').style.display = 'none';
+        sessionProposedTitles = [];
+        batchCounter = 0;
+        renderProfile._clearAiOnProfileSwitch = false;
+      }
       updateEngineBadge();
     }
 
@@ -1343,6 +1346,7 @@
         document.querySelectorAll('.profile-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentProfile = btn.dataset.targetProfile;
+        renderProfile._clearAiOnProfileSwitch = true;
         renderProfile();
       });
     });
@@ -1602,31 +1606,62 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
       }
 
       ideas.forEach(idea => {
-        if (idea && idea.title) {
-          sessionProposedTitles.push(idea.title);
-        }
-        const safeTitle = escapeHtml(idea.title);
-        const safeReason = escapeHtml(idea.reason);
+        if (!idea || !idea.title) return;
+        const rawTitle = String(idea.title).trim();
+        const rawReason = String(idea.reason || '').trim();
         const price = Number(idea.price) || 0;
+        sessionProposedTitles.push(rawTitle);
+
         const card = document.createElement('div');
         card.className = 'ai-card';
-        card.innerHTML = `
-          <div class="ai-top">
-            <div class="item-title">${safeTitle}</div>
-            <div class="ai-price">~ ${price} €</div>
-          </div>
-          <div class="ai-reason">${safeReason}</div>
-          <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:4px;">
-            <button class="btn btn-outline btn-sm" onclick="keepIdeaInWishlist('${safeTitle.replace(/'/g, "\'")}')">
-              <span class="material-symbols-rounded" style="font-size:16px;">bookmark_add</span>
-              <span>In Wish List</span>
-            </button>
-            <button class="btn btn-primary btn-sm" onclick="moveIdeaToImminenti('${safeTitle.replace(/'/g, "\'")}', ${price})">
-              <span class="material-symbols-rounded" style="font-size:16px;">event_upcoming</span>
-              <span>Imminente & Watch</span>
-            </button>
-          </div>
-        `;
+
+        const topDiv = document.createElement('div');
+        topDiv.className = 'ai-top';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'item-title';
+        titleEl.textContent = rawTitle;
+
+        const priceEl = document.createElement('div');
+        priceEl.className = 'ai-price';
+        priceEl.textContent = `~ ${price} €`;
+
+        topDiv.appendChild(titleEl);
+        topDiv.appendChild(priceEl);
+
+        const reasonEl = document.createElement('div');
+        reasonEl.className = 'ai-reason';
+        reasonEl.textContent = rawReason;
+
+        const actionsDiv = document.createElement('div');
+        actionsDiv.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:4px;';
+
+        const wishBtn = document.createElement('button');
+        wishBtn.type = 'button';
+        wishBtn.className = 'btn btn-outline btn-sm';
+        wishBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">bookmark_add</span><span>In Wish List</span>`;
+        wishBtn.addEventListener('click', () => {
+          window.keepIdeaInWishlist(rawTitle);
+          wishBtn.disabled = true;
+          wishBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">check</span><span>Salvato in Wish List</span>`;
+        });
+
+        const immBtn = document.createElement('button');
+        immBtn.type = 'button';
+        immBtn.className = 'btn btn-primary btn-sm';
+        immBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">event_upcoming</span><span>Imminente & Watch</span>`;
+        immBtn.addEventListener('click', () => {
+          window.moveIdeaToImminenti(rawTitle, price);
+          immBtn.disabled = true;
+          immBtn.innerHTML = `<span class="material-symbols-rounded" style="font-size:16px;">check</span><span>Aggiunto a Imminenti</span>`;
+        });
+
+        actionsDiv.appendChild(wishBtn);
+        actionsDiv.appendChild(immBtn);
+
+        card.appendChild(topDiv);
+        card.appendChild(reasonEl);
+        card.appendChild(actionsDiv);
         container.appendChild(card);
       });
 
@@ -1644,10 +1679,13 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
     document.getElementById('randomizeIdeasBtn').addEventListener('click', () => runAiGeneration('randomize'));
     document.getElementById('generateMoreIdeasBtn').addEventListener('click', () => runAiGeneration('append'));
     document.getElementById('clearAiIdeasBtn').addEventListener('click', () => {
-      document.getElementById('aiResultsContainer').innerHTML = '';
-      document.getElementById('aiMoreActionsRow').style.display = 'none';
-      sessionProposedTitles = [];
-      batchCounter = 0;
+      if (renderProfile._clearAiOnProfileSwitch) {
+        document.getElementById('aiResultsContainer').innerHTML = '';
+        document.getElementById('aiMoreActionsRow').style.display = 'none';
+        sessionProposedTitles = [];
+        batchCounter = 0;
+        renderProfile._clearAiOnProfileSwitch = false;
+      }
     });
 
     renderProfile();

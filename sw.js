@@ -1,4 +1,4 @@
-const CACHE_NAME = 'regalo-perfetto-v7';
+const CACHE_NAME = 'regalo-perfetto-v8';
 const ASSETS = [
   './',
   './index.html',
