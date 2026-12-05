@@ -664,10 +664,11 @@
           <label for="geminiModelSelect">Modello Gemini attuale</label>
           <select id="geminiModelSelect">
             <option value="auto">Auto (Rileva miglior modello Free attivo)</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Consigliato Free)</option>
+            <option value="gemini-3.5-flash">gemini-3.5-flash</option>
             <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash</option>
             <option value="gemini-2.0-flash">gemini-2.0-flash</option>
-            <option value="gemini-flash-latest">gemini-flash-latest</option>
           </select>
         </div>
         <button class="btn btn-tonal btn-sm" id="testGeminiBtn" type="button">
@@ -936,7 +937,7 @@
       const models = (data.models || [])
         .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
         .map(m => m.name.replace(/^models\//, ''));
-      const priority = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-flash-latest', 'gemini-1.5-flash'];
+      const priority = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-flash-latest'];
       for (const p of priority) {
         if (models.includes(p)) return p;
       }
@@ -946,8 +947,17 @@
       throw new Error('Nessun modello generateContent disponibile per questa API Key');
     }
 
-    async function callGeminiApi(key, preferredModel, promptText, temp = 0.85, jsonMode = true) {
-      const model = await resolveGeminiModel(key, preferredModel);
+    async function fetchAvailableGeminiModels(key) {
+      const listUrl = `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`;
+      const res = await fetch(listUrl);
+      if (!res.ok) return [];
+      const data = await res.json();
+      return (data.models || [])
+        .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+        .map(m => m.name.replace(/^models\//, ''));
+    }
+
+    async function callGeminiSingleModel(key, model, promptText, temp, jsonMode) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
       const body = {
         contents: [{ parts: [{ text: promptText }] }],
@@ -967,6 +977,47 @@
       const data = await res.json();
       const text = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
       return { text, modelUsed: model };
+    }
+
+    async function callGeminiApi(key, preferredModel, promptText, temp = 0.85, jsonMode = true) {
+      const candidates = [];
+      if (preferredModel && preferredModel !== 'auto') {
+        candidates.push(preferredModel);
+      }
+      const fallbackOrder = [
+        'gemini-3.5-flash-lite',
+        'gemini-3.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.5-flash',
+        'gemini-2.0-flash',
+        'gemini-flash-latest'
+      ];
+      for (const m of fallbackOrder) {
+        if (!candidates.includes(m)) candidates.push(m);
+      }
+      try {
+        const listed = await fetchAvailableGeminiModels(key);
+        for (const m of listed) {
+          if (!candidates.includes(m) && !m.includes('image') && !m.includes('audio') && !m.includes('tts')) {
+            candidates.push(m);
+          }
+        }
+      } catch {}
+
+      let lastErr = null;
+      for (const m of candidates) {
+        try {
+          return await callGeminiSingleModel(key, m, promptText, temp, jsonMode);
+        } catch (err) {
+          lastErr = err;
+          const msg = String(err.message || '');
+          if (msg.includes('404') || msg.includes('no longer available') || msg.includes('NOT_FOUND')) {
+            continue;
+          }
+          throw err;
+        }
+      }
+      throw lastErr || new Error('Nessun modello Gemini disponibile');
     }
 
     async function resolveGroqModel(key, preferredModel) {
