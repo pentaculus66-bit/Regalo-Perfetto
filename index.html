@@ -411,6 +411,16 @@
       </div>
 
       <div id="aiResultsContainer" class="item-list"></div>
+      <div id="aiMoreActionsRow" style="display:none; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-tonal" id="generateMoreIdeasBtn" style="flex:1;" type="button">
+          <span class="material-symbols-rounded">autorenew</span>
+          <span>Genera altri 4 pensieri</span>
+        </button>
+        <button class="btn btn-outline" id="clearAiIdeasBtn" type="button">
+          <span class="material-symbols-rounded">delete_sweep</span>
+          <span>Svuota</span>
+        </button>
+      </div>
 
       <!-- Regali Imminenti per festività imminente -->
       <div class="card">
@@ -975,6 +985,10 @@
       document.getElementById('historyTotalBadge').textContent = `Totale: ${total} €`;
 
       document.getElementById('aiResultsContainer').innerHTML = '';
+      const moreRow = document.getElementById('aiMoreActionsRow');
+      if (moreRow) moreRow.style.display = 'none';
+      sessionProposedTitles = [];
+      batchCounter = 0;
       updateEngineBadge();
     }
 
@@ -1206,55 +1220,86 @@
       reader.readAsText(file);
     });
 
-    function buildPrompt() {
+    let sessionProposedTitles = [];
+    let batchCounter = 0;
+
+    function buildPrompt(excludedTitles = []) {
       const isGiulia = currentProfile === 'giulia';
       const p = appData[currentProfile];
       const occasion = document.getElementById('aiOccasion').value;
       const budget = document.getElementById('aiBudget').value;
       const timing = document.getElementById('aiTiming').value;
       const extra = document.getElementById('aiNote').value.trim();
+      const avoided = [...(p.history || []).map(h => h.gift), ...excludedTitles].filter(Boolean);
 
-      return `Sei l'agente IA "Regalo Perfetto". Suggerisci esattamente 4 idee regalo mirate SOLO per ${isGiulia ? 'Giulia (moglie adulta)' : `Emily (figlia, età attuale: ${computeEmilyAge()})`}.
-Occasione: ${occasion} | Budget massimo: ${budget} € | Tempistica: ${timing} | Vincolo extra: ${extra || 'Nessuno'}
+      return `Sei l'agente IA "Regalo Perfetto". Suggerisci esattamente 4 NUOVE idee regalo (diverse dalle precedenti) mirate SOLO per ${isGiulia ? 'Giulia (moglie adulta)' : `Emily (figlia, età attuale: ${computeEmilyAge()})`}.
+Occasione: ${occasion} | Budget massimo: ${budget} € | Tempistica: ${timing} | Vincolo extra: ${extra || 'Nessuno'} | Batch #${batchCounter}
 Personalità: ${p.traits}
 ${!isGiulia ? `Fase evolutiva attuale: ${p.evolution}` : ''}
 Wish List attuale: ${p.wishes.map(w => w.title).join(', ') || 'Nessuna'}
 Già posseduto (evita doppioni): ${p.owned.map(o => o.title).join(', ') || 'Nessuno'}
-Storico già fatto (non riproporre): ${p.history.map(h => h.gift).join(', ') || 'Nessuno'}
+Già fatto o già proposto in questa sessione (NON riproporre): ${avoided.join(', ') || 'Nessuno'}
 
 Rispondi SOLO con un array JSON valido di 4 oggetti:
 [{"title": "...", "price": 35, "reason": "..."}]`;
     }
 
-    function generateLocalSmartIdeas() {
+    function generateLocalSmartIdeas(excludedTitles = []) {
       const isGiulia = currentProfile === 'giulia';
       const budget = Number(document.getElementById('aiBudget').value) || 50;
       const occasion = document.getElementById('aiOccasion').value;
-      if (isGiulia) {
-        return [
-          { title: "Miscellanea di tè in foglia pregiati con barattolo ermetico", price: Math.min(budget, 32), reason: `Ideale per ${occasion} e coerente con la sua passione per il tè senza duplicare ciò che già possiede.` },
-          { title: "Carnet di carta pesante per acquerelli o schizzi creativi", price: Math.min(budget, 26), reason: "Adatto alla sua anima creativa e facile da usare in momenti di relax." },
-          { title: "Esperienza di degustazione o pausa relax dedicata", price: budget, reason: "Zero ingombro in casa e grande valore affettivo." },
-          { title: "Accessorio complementare per infusi o scrittura", price: Math.min(budget, 24), reason: "Completa l'attrezzatura già presente senza creare doppioni." }
-        ];
-      }
-      return [
+
+      const poolGiulia = [
+        { title: "Miscellanea di tè in foglia pregiati con barattolo ermetico", price: Math.min(budget, 32), reason: `Ideale per ${occasion} e coerente con la sua passione per il tè senza duplicare ciò che già possiede.` },
+        { title: "Carnet di carta pesante per acquerelli o schizzi creativi", price: Math.min(budget, 26), reason: "Adatto alla sua anima creativa e facile da usare in momenti di relax." },
+        { title: "Esperienza di degustazione o pausa relax dedicata", price: budget, reason: "Zero ingombro in casa e grande valore affettivo." },
+        { title: "Accessorio complementare per infusi o scrittura", price: Math.min(budget, 24), reason: "Completa l'attrezzatura già presente senza creare doppioni." },
+        { title: "Pennelli artistici di precisione con astuccio avvolgibile", price: Math.min(budget, 29), reason: "Supporta la pittura e i dettagli creativi con un formato ordinato." },
+        { title: "Sottobicchieri o vassoio in legno massello con finitura naturale", price: Math.min(budget, 34), reason: "Perfetto per accompagnare le pause tè con calore artigianale." },
+        { title: "Libro illustrato su arte, botanica o design d'interni", price: Math.min(budget, 36), reason: "Ispirazione visiva duratura per i momenti di calma." },
+        { title: "Coffret di infusi floreali e spezie per serate d'inverno", price: Math.min(budget, 25), reason: "Varietà di aromi nuova rispetto alle miscele già possedute." }
+      ];
+
+      const poolEmily = [
         { title: "Albo illustrato con storie d'avventura e animali", price: Math.min(budget, 20), reason: `Perfetto per ${computeEmilyAge()}, accompagna la crescita linguistica e la lettura serale.` },
         { title: "Set gioco simbolico in legno (piccolo negozio / cucina)", price: Math.min(budget, 38), reason: "Stimola il gioco di ruolo ('far finta di') tipico dei 3 anni." },
         { title: "Accessorio da passeggio o esplorazione all'aperto", price: Math.min(budget, 28), reason: "Valorizza la sua energia all'aria aperta senza duplicare bici o slittino." },
-        { title: "Piccolo costume / mantello fantastico con storia dedicata", price: Math.min(budget, 25), reason: "Asseconda l'immaginazione fiabesca della sua età attuale." }
+        { title: "Piccolo costume / mantello fantastico con storia dedicata", price: Math.min(budget, 25), reason: "Asseconda l'immaginazione fiabesca della sua età attuale." },
+        { title: "Puzzle in legno con pomelli e temi naturali (pochi pezzi grandi)", price: Math.min(budget, 18), reason: "Allena motricità fine e osservazione senza frustrazione." },
+        { title: "Set di timbri lavabili con animali e forme geometriche", price: Math.min(budget, 21), reason: "Ottimo per attività creative semplici e gioco simbolico." },
+        { title: "Mini zainetto da gita con borraccia antigoccia", price: Math.min(budget, 27), reason: "Pratico per le uscite in famiglia e per sentirsi autonoma." },
+        { title: "Marionette da dito in tessuto morbido per inventare storie", price: Math.min(budget, 19), reason: "Favorisce il dialogo e l'immaginazione durante il gioco." }
       ];
+
+      const sourcePool = isGiulia ? poolGiulia : poolEmily;
+      const lowerExcluded = new Set(excludedTitles.map(t => t.toLowerCase()));
+      const filtered = sourcePool.filter(item => !lowerExcluded.has(item.title.toLowerCase()));
+      const chosen = (filtered.length >= 4 ? filtered : sourcePool).slice(0, 4);
+      return chosen;
     }
 
-    document.getElementById('generateIdeasBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('generateIdeasBtn');
+    async function runAiGeneration(appendMode = false) {
+      const mainBtn = document.getElementById('generateIdeasBtn');
+      const moreBtn = document.getElementById('generateMoreIdeasBtn');
       const container = document.getElementById('aiResultsContainer');
-      const origHtml = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<span class="spinner"></span><span>Analisi in corso...</span>`;
+      const moreRow = document.getElementById('aiMoreActionsRow');
+
+      if (!appendMode) {
+        sessionProposedTitles = [];
+        batchCounter = 1;
+      } else {
+        batchCounter += 1;
+      }
+
+      const activeBtn = appendMode ? moreBtn : mainBtn;
+      const origHtml = activeBtn.innerHTML;
+      mainBtn.disabled = true;
+      if (moreBtn) moreBtn.disabled = true;
+      activeBtn.innerHTML = `<span class="spinner"></span><span>Genero 4 idee...</span>`;
 
       let ideas = [];
-      const prompt = buildPrompt();
+      const prompt = buildPrompt(sessionProposedTitles);
+
       try {
         if (appSettings.aiProvider === 'gemini' && appSettings.geminiKey) {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${appSettings.geminiModel}:generateContent?key=${encodeURIComponent(appSettings.geminiKey)}`;
@@ -1263,7 +1308,7 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json", temperature: 0.7 }
+              generationConfig: { responseMimeType: "application/json", temperature: 0.85 }
             })
           });
           if (!res.ok) throw new Error('Gemini API error');
@@ -1274,7 +1319,7 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
           const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${appSettings.groqKey}` },
-            body: JSON.stringify({ model: appSettings.groqModel, messages: [{ role: 'user', content: prompt }], temperature: 0.7 })
+            body: JSON.stringify({ model: appSettings.groqModel, messages: [{ role: 'user', content: prompt }], temperature: 0.85 })
           });
           if (!res.ok) throw new Error('Groq API error');
           const data = await res.json();
@@ -1283,15 +1328,21 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
           ideas = JSON.parse(m ? m[0] : raw);
         } else {
           await new Promise(r => setTimeout(r, 400));
-          ideas = generateLocalSmartIdeas();
+          ideas = generateLocalSmartIdeas(sessionProposedTitles);
         }
       } catch {
         showToast('Fallback offline attivo');
-        ideas = generateLocalSmartIdeas();
+        ideas = generateLocalSmartIdeas(sessionProposedTitles);
       }
 
-      container.innerHTML = '';
+      if (!appendMode) {
+        container.innerHTML = '';
+      }
+
       ideas.forEach(idea => {
+        if (idea && idea.title) {
+          sessionProposedTitles.push(idea.title);
+        }
         const safeTitle = escapeHtml(idea.title);
         const safeReason = escapeHtml(idea.reason);
         const price = Number(idea.price) || 0;
@@ -1317,8 +1368,26 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
         container.appendChild(card);
       });
 
-      btn.disabled = false;
-      btn.innerHTML = origHtml;
+      if (ideas.length > 0 && moreRow) {
+        moreRow.style.display = 'flex';
+      }
+
+      mainBtn.disabled = false;
+      if (moreBtn) moreBtn.disabled = false;
+      activeBtn.innerHTML = origHtml;
+    }
+
+    document.getElementById('generateIdeasBtn').addEventListener('click', () => runAiGeneration(false));
+    document.getElementById('generateMoreIdeasBtn').addEventListener('click', () => runAiGeneration(true));
+    document.getElementById('clearAiIdeasBtn').addEventListener('click', () => {
+      document.getElementById('aiResultsContainer').innerHTML = '';
+      const moreRow = document.getElementById('aiMoreActionsRow');
+      if (moreRow) moreRow.style.display = 'none';
+      sessionProposedTitles = [];
+      batchCounter = 0;
+      document.getElementById('aiMoreActionsRow').style.display = 'none';
+      sessionProposedTitles = [];
+      batchCounter = 0;
     });
 
     renderProfile();
