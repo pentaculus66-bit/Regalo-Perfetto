@@ -325,8 +325,9 @@
 
     .toast {
       position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
-      background: var(--text); color: var(--bg); padding: 10px 18px;
-      border-radius: var(--radius-pill); font-size: 0.84rem; font-weight: 700;
+      background: var(--text); color: var(--bg); padding: 10px 16px;
+      border-radius: var(--radius-lg); font-size: 0.8rem; font-weight: 700;
+      max-width: min(92vw, 460px); text-align: center;
       z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .toast.show { opacity: 1; }
@@ -979,7 +980,16 @@
         } catch (err) {
           lastErr = err;
           const msg = String(err.message || '');
-          if (msg.includes('404') || msg.includes('no longer available') || msg.includes('NOT_FOUND')) {
+          if (
+            msg.includes('404') ||
+            msg.includes('no longer available') ||
+            msg.includes('NOT_FOUND') ||
+            msg.includes('503') ||
+            msg.includes('high demand') ||
+            msg.includes('UNAVAILABLE') ||
+            msg.includes('429')
+          ) {
+            await new Promise(r => setTimeout(r, 350));
             continue;
           }
           throw err;
