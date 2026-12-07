@@ -1687,7 +1687,7 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
 </html>
 <script>
   (function () {
-    const EXPECTED_SHA256 = "SOSTITUISCI_CON_HASH_SHA256";
+    const EXPECTED_SHA256 = "280734ab2a2361bbc34003c55e1bfcdf8f1f84a8b1022df409b14410b6fb8e82";
     const SESSION_KEY = "rp_webapp_unlocked_v1";
 
     const overlay = document.getElementById("lockScreen");
@@ -1737,7 +1737,7 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
         errMsg.textContent = "Inserisci la password";
         return;
       }
-      if (EXPECTED_SHA256 === "280734ab2a2361bbc34003c55e1bfcdf8f1f84a8b1022df409b14410b6fb8e82") {
+      if (EXPECTED_SHA256 === "SOSTITUISCI_CON_HASH_SHA256") {
         errMsg.textContent = "Imposta prima l'hash SHA-256 nel codice";
         return;
       }
