@@ -337,6 +337,25 @@
     }
     @keyframes spin { to { transform: rotate(360deg); } }
   </style>
+  <div id="lockScreen" style="position:fixed;inset:0;z-index:9999;background:var(--bg, #000000);display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div style="width:100%;max-width:340px;background:var(--surface, #121212);border:1px solid var(--primary, #8F4E00);border-radius:24px;padding:26px 20px;text-align:center;color:var(--text, #FFFFFF);">
+    <div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--primary, #8F4E00);font-weight:700;margin-bottom:6px;">
+      Accesso Riservato
+    </div>
+    <div style="font-size:18px;font-weight:700;margin-bottom:6px;">Regalo Perfetto</div>
+    <div style="font-size:12px;color:var(--text-muted, #9AA4AE);margin-bottom:16px;">Inserisci il PIN o la password</div>
+
+    <input id="lockPassInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Password / PIN"
+      style="width:100%;box-sizing:border-box;padding:13px 14px;border-radius:14px;border:1px solid var(--primary, #8F4E00);background:var(--bg, #000000);color:var(--text, #FFFFFF);font-size:16px;text-align:center;outline:none;margin-bottom:12px;" />
+
+    <button id="lockUnlockBtn" type="button"
+      style="width:100%;padding:12px 16px;border-radius:999px;border:none;background:var(--primary, #8F4E00);color:var(--on-primary, #FFFFFF);font-size:14px;font-weight:700;cursor:pointer;">
+      Sblocca
+    </button>
+
+    <div id="lockErrorMsg" style="min-height:18px;margin-top:10px;font-size:12px;color:var(--primary, #8F4E00);"></div>
+  </div>
+</div>
 </head>
 <body data-profile="giulia" data-theme="oled">
 
@@ -1666,3 +1685,74 @@ Rispondi SOLO con un array JSON valido di 4 oggetti:
   </script>
 </body>
 </html>
+<script>
+  (function () {
+    const EXPECTED_SHA256 = "SOSTITUISCI_CON_HASH_SHA256";
+    const SESSION_KEY = "rp_webapp_unlocked_v1";
+
+    const overlay = document.getElementById("lockScreen");
+    const input = document.getElementById("lockPassInput");
+    const btn = document.getElementById("lockUnlockBtn");
+    const errMsg = document.getElementById("lockErrorMsg");
+
+    if (!overlay || !input || !btn || !errMsg) return;
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function unlock(persist = true) {
+      if (persist) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      }
+      overlay.style.display = "none";
+      input.value = "";
+      errMsg.textContent = "";
+    }
+
+    function lock() {
+      sessionStorage.removeItem(SESSION_KEY);
+      input.value = "";
+      errMsg.textContent = "";
+      overlay.style.display = "flex";
+      setTimeout(() => input.focus(), 50);
+    }
+
+    window.lockGiftWebApp = lock;
+
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      unlock(false);
+      return;
+    }
+
+    setTimeout(() => input.focus(), 80);
+
+    async function attemptUnlock() {
+      const val = input.value;
+      if (!val) {
+        errMsg.textContent = "Inserisci la password";
+        return;
+      }
+      if (EXPECTED_SHA256 === "SOSTITUISCI_CON_HASH_SHA256") {
+        errMsg.textContent = "Imposta prima l'hash SHA-256 nel codice";
+        return;
+      }
+      const digest = await sha256Hex(val);
+      if (digest === EXPECTED_SHA256.toLowerCase()) {
+        unlock(true);
+      } else {
+        errMsg.textContent = "Password errata";
+        input.select();
+      }
+    }
+
+    btn.addEventListener("click", attemptUnlock);
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") attemptUnlock();
+    });
+  })();
+</script>
